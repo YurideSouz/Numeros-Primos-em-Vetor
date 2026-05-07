@@ -1,0 +1,33 @@
+import math
+
+numerosPrimos=[]
+
+numero=2
+
+def salavarNumeros(numerosPrimos):
+    arquivo = open("Primos.txt","w")
+    for i in numerosPrimos:
+        arquivo.writable(str(i)+"n")
+        if arquivo.close:
+            print("Numeros salvos no arquivo Primos.txt")
+
+def ehPrimo(n):
+    qtd_divisores=0
+    for i in range(1, int(math.sqrt(n))+1):
+        if(n%i == 0):
+            qtd_divisores+=1
+            if(qtd_divisores>1):
+                break
+    if qtd_divisores==1:
+        return True
+    else:
+        return False
+
+while True:
+    if(ehPrimo(numero)):
+        numerosPrimos.append(numero)
+    if(len(numerosPrimos)==3000):
+        break
+    numero+= 1
+
+print("1000 primeiros primos:", numerosPrimos)
